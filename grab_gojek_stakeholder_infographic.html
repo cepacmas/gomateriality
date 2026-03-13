@@ -1,0 +1,271 @@
+
+<style>
+:root{--g:#1A7A4A;--t:#0D7377;--gold:#C97B20;--dark:#1A2332;--grab:#00B14F;--gojek:#DC2626}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);font-size:14px;color:var(--color-text-primary)}
+.infographic{width:100%;max-width:720px;margin:0 auto;padding:0 0 2rem}
+.section{margin-bottom:1.5rem}
+.section-header{display:flex;align-items:center;gap:10px;margin-bottom:1rem;padding:0.6rem 1rem;border-radius:var(--border-radius-md);font-weight:500;font-size:13px;letter-spacing:.03em}
+.sh-green{background:#EAF6EF;color:var(--g);border-left:3px solid var(--g)}
+.sh-teal{background:#E6F4F1;color:var(--t);border-left:3px solid var(--t)}
+.sh-gold{background:#FDF6E8;color:var(--gold);border-left:3px solid var(--gold)}
+.sh-dark{background:var(--color-background-secondary);color:var(--color-text-primary);border-left:3px solid var(--color-text-tertiary)}
+.cover{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:1.5rem;margin-bottom:1.5rem;border:0.5px solid var(--color-border-tertiary)}
+.cover-title{font-size:22px;font-weight:500;line-height:1.3;margin-bottom:0.4rem}
+.cover-sub{font-size:13px;color:var(--color-text-secondary);margin-bottom:1rem}
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.badge{padding:4px 12px;border-radius:999px;font-size:12px;font-weight:500}
+.badge-grab{background:#DCFCE7;color:#166534}
+.badge-gojek{background:#FEE2E2;color:#991B1B}
+.badge-neutral{background:var(--color-background-secondary);color:var(--color-text-secondary);border:0.5px solid var(--color-border-tertiary)}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:1.5rem}
+.stat-card{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:0.75rem;text-align:center;border:0.5px solid var(--color-border-tertiary)}
+.stat-val{font-size:20px;font-weight:500;margin-bottom:2px}
+.stat-label{font-size:11px;color:var(--color-text-secondary);line-height:1.3}
+.materiality-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mat-card{border-radius:var(--border-radius-md);padding:0.75rem;cursor:pointer;transition:transform .15s,box-shadow .15s;border:0.5px solid var(--color-border-tertiary);background:var(--color-background-primary)}
+.mat-card:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.mat-dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px}
+.mat-title{font-size:12px;font-weight:500;margin:6px 0 4px}
+.mat-desc{font-size:11px;color:var(--color-text-secondary);line-height:1.4}
+.mat-tier{font-size:10px;padding:2px 7px;border-radius:999px;margin-bottom:6px;display:inline-block}
+.tier1{background:#FEE2E2;color:#991B1B}
+.tier2{background:#FEF3C7;color:#92400E}
+.tier3{background:#DBEAFE;color:#1E40AF}
+.tier4{background:#F1F5F9;color:#475569}
+.power-matrix{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pm-quad{border-radius:var(--border-radius-md);padding:1rem;border:0.5px solid var(--color-border-tertiary)}
+.pm-label{font-size:11px;font-weight:500;letter-spacing:.04em;margin-bottom:0.5rem}
+.pm-items{list-style:none}
+.pm-items li{font-size:12px;color:var(--color-text-secondary);padding:2px 0;display:flex;align-items:center;gap:6px}
+.pm-items li::before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.5;flex-shrink:0}
+.pm-q1{background:#EAF6EF;color:var(--g)}
+.pm-q2{background:#E6F4F1;color:var(--t)}
+.pm-q3{background:#FEF3C7;color:#92400E}
+.pm-q4{background:var(--color-background-secondary);color:var(--color-text-secondary)}
+.strategy-tabs{display:flex;gap:0;margin-bottom:1rem;border-radius:var(--border-radius-md);overflow:hidden;border:0.5px solid var(--color-border-tertiary)}
+.stab{flex:1;padding:0.5rem;text-align:center;font-size:12px;cursor:pointer;background:var(--color-background-secondary);color:var(--color-text-secondary);border:none;transition:background .15s,color .15s;font-family:var(--font-sans)}
+.stab.active{background:var(--color-background-primary);color:var(--color-text-primary);font-weight:500;box-shadow:inset 0 -2px 0 var(--g)}
+.strategy-content{display:none}
+.strategy-content.active{display:block}
+.strategy-items{display:flex;flex-direction:column;gap:6px}
+.strategy-item{display:flex;gap:10px;padding:0.75rem;background:var(--color-background-secondary);border-radius:var(--border-radius-md);align-items:flex-start;cursor:pointer;transition:background .15s}
+.strategy-item:hover{background:var(--color-background-info)}
+.si-icon{font-size:18px;flex-shrink:0;line-height:1}
+.si-body .si-title{font-size:13px;font-weight:500;margin-bottom:2px}
+.si-body .si-desc{font-size:12px;color:var(--color-text-secondary);line-height:1.4}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;position:relative}
+.timeline::before{content:'';position:absolute;top:18px;left:12px;right:12px;height:1px;background:var(--color-border-tertiary);z-index:0}
+.tl-col{position:relative;z-index:1}
+.tl-dot{width:10px;height:10px;border-radius:50%;margin:0 auto 8px;border:2px solid var(--color-background-primary)}
+.tl-year{font-size:11px;font-weight:500;text-align:center;margin-bottom:8px}
+.tl-items{display:flex;flex-direction:column;gap:4px}
+.tl-item{font-size:10px;color:var(--color-text-secondary);padding:4px 6px;background:var(--color-background-secondary);border-radius:4px;line-height:1.3}
+.company-compare{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cc-card{border-radius:var(--border-radius-md);padding:0.75rem;border:0.5px solid var(--color-border-tertiary)}
+.cc-header{display:flex;align-items:center;gap:8px;margin-bottom:0.75rem}
+.cc-dot{width:12px;height:12px;border-radius:50%}
+.cc-name{font-size:14px;font-weight:500}
+.cc-items{list-style:none}
+.cc-items li{font-size:12px;color:var(--color-text-secondary);padding:3px 0;border-bottom:0.5px solid var(--color-border-tertiary);display:flex;justify-content:space-between;align-items:center}
+.cc-items li:last-child{border-bottom:none}
+.cc-items li span.val{font-weight:500;color:var(--color-text-primary);font-size:11px}
+.bar-chart{display:flex;flex-direction:column;gap:6px}
+.bar-row{display:grid;grid-template-columns:110px 1fr 40px;gap:6px;align-items:center}
+.bar-label{font-size:11px;color:var(--color-text-secondary);text-align:right;line-height:1.2}
+.bar-track{height:10px;background:var(--color-background-secondary);border-radius:5px;overflow:hidden}
+.bar-fill{height:100%;border-radius:5px;transition:width .6s cubic-bezier(.4,0,.2,1)}
+.bar-pct{font-size:11px;color:var(--color-text-secondary);text-align:right}
+.note{font-size:11px;color:var(--color-text-secondary);font-style:italic;padding:0.5rem 0.75rem;border-left:2px solid var(--color-border-tertiary);margin-top:0.75rem}
+</style>
+
+<div class="infographic">
+  <div class="cover">
+    <div class="cover-title">Stakeholder analysis: GRAB & GOJEK sustainability</div>
+    <div class="cover-sub">Online ride-sharing in Jakarta, Indonesia · March 2025 · Expert sustainability assessment</div>
+    <div class="badges">
+      <span class="badge badge-grab">● GRAB (NASDAQ)</span>
+      <span class="badge badge-gojek">● GOJEK / GoTo (IDX)</span>
+      <span class="badge badge-neutral">Jakarta · Jabodetabek</span>
+      <span class="badge badge-neutral">ESG · Transport</span>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card"><div class="stat-val" style="color:var(--g)">34M+</div><div class="stat-label">Jabodetabek metro population</div></div>
+    <div class="stat-card"><div class="stat-val" style="color:#DC2626">#3</div><div class="stat-label">World congestion ranking (TomTom)</div></div>
+    <div class="stat-card"><div class="stat-val" style="color:var(--gold)">IDR 100T</div><div class="stat-label">Annual congestion cost to economy</div></div>
+    <div class="stat-card"><div class="stat-val" style="color:var(--t)">2M+</div><div class="stat-label">Driver mitra across both platforms</div></div>
+  </div>
+
+  <div class="section">
+    <div class="section-header sh-green">Materiality assessment — ESG issues by priority tier (click to explore)</div>
+    <div class="materiality-grid" id="mat-grid">
+      <div class="mat-card" onclick="sendPrompt('Tell me more about driver welfare sustainability issues for GRAB and GOJEK in Jakarta')">
+        <span class="mat-tier tier1">Tier 1 — Highest</span><span class="mat-dot" style="background:#DC2626"></span>
+        <div class="mat-title">Driver welfare & income</div>
+        <div class="mat-desc">Gig worker status, no BPJS, volatile income, algorithm transparency gaps</div>
+      </div>
+      <div class="mat-card" onclick="sendPrompt('What are the vehicle emissions sustainability challenges for ride-hailing in Jakarta?')">
+        <span class="mat-tier tier1">Tier 1 — Highest</span><span class="mat-dot" style="background:#DC2626"></span>
+        <div class="mat-title">Vehicle emissions & air quality</div>
+        <div class="mat-desc">PM2.5 & NO2 above WHO limits; motorcycle-heavy fleet is key contributor</div>
+      </div>
+      <div class="mat-card" onclick="sendPrompt('How does road safety affect sustainability for GRAB and GOJEK drivers in Jakarta?')">
+        <span class="mat-tier tier1">Tier 1 — Highest</span><span class="mat-dot" style="background:#DC2626"></span>
+        <div class="mat-title">Road safety</div>
+        <div class="mat-desc">Indonesia top-5 global road fatality rate; platforms carry growing liability</div>
+      </div>
+      <div class="mat-card" onclick="sendPrompt('What is the fleet electrification plan for GRAB and GOJEK in Indonesia?')">
+        <span class="mat-tier tier2">Tier 2 — High</span><span class="mat-dot" style="background:#F59E0B"></span>
+        <div class="mat-title">Fleet electrification</div>
+        <div class="mat-desc">EV transition: capital-intensive, charging infra gaps, driver incentive needed</div>
+      </div>
+      <div class="mat-card" onclick="sendPrompt('What are the data privacy risks for GRAB and GOJEK under Indonesian law?')">
+        <span class="mat-tier tier2">Tier 2 — High</span><span class="mat-dot" style="background:#F59E0B"></span>
+        <div class="mat-title">Data privacy & governance</div>
+        <div class="mat-desc">UU PDP 2022 compliance; vast mobility & payment data exposure</div>
+      </div>
+      <div class="mat-card" onclick="sendPrompt('How does carbon footprint reporting affect GRAB and GOJEK sustainability strategy?')">
+        <span class="mat-tier tier3">Tier 3 — Medium</span><span class="mat-dot" style="background:#3B82F6"></span>
+        <div class="mat-title">Carbon footprint & TCFD</div>
+        <div class="mat-desc">Scope 3 (driver fleet) emissions; SBTi targets; investor ESG expectations</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header sh-dark">Power-interest stakeholder matrix</div>
+    <div class="power-matrix">
+      <div class="pm-quad pm-q1">
+        <div class="pm-label">Manage closely — High power, high interest</div>
+        <ul class="pm-items">
+          <li>Ministry of Transportation (Kemenhub)</li>
+          <li>DKI Jakarta Provincial Government</li>
+          <li>Driver associations (SPAI, OJOI)</li>
+          <li>ESG investors (NASDAQ / IDX)</li>
+        </ul>
+      </div>
+      <div class="pm-quad pm-q2">
+        <div class="pm-label">Keep satisfied — High power, lower interest</div>
+        <ul class="pm-items">
+          <li>International institutional investors</li>
+          <li>IFC / ADB development finance</li>
+          <li>Media (CNBC, Reuters, Tempo)</li>
+          <li>Credit rating agencies</li>
+        </ul>
+      </div>
+      <div class="pm-quad pm-q3">
+        <div class="pm-label">Keep informed — Lower power, high interest</div>
+        <ul class="pm-items">
+          <li>NGOs (YLKI, Walhi, labor unions)</li>
+          <li>Consumer groups & academics</li>
+          <li>Individual driver mitra</li>
+          <li>Environmental advocacy groups</li>
+        </ul>
+      </div>
+      <div class="pm-quad pm-q4">
+        <div class="pm-label">Monitor — Lower power, lower interest</div>
+        <ul class="pm-items">
+          <li>General public</li>
+          <li>International peers (Lyft, Ola)</li>
+          <li>Tech media & bloggers</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header sh-teal">Platform sustainability comparison</div>
+    <div class="company-compare">
+      <div class="cc-card" style="border-left:3px solid var(--grab)">
+        <div class="cc-header"><div class="cc-dot" style="background:var(--grab)"></div><div class="cc-name">GRAB</div></div>
+        <ul class="cc-items">
+          <li>Listed exchange<span class="val">NASDAQ: GRAB</span></li>
+          <li>ESG reporting<span class="val">Annual ESG Report</span></li>
+          <li>Net-zero target<span class="val">2040</span></li>
+          <li>EV initiative<span class="val">GrabElectric</span></li>
+          <li>Regulatory exposure<span class="val">Foreign platform</span></li>
+          <li>SBTi commitment<span class="val">In progress</span></li>
+        </ul>
+      </div>
+      <div class="cc-card" style="border-left:3px solid var(--gojek)">
+        <div class="cc-header"><div class="cc-dot" style="background:var(--gojek)"></div><div class="cc-name">GOJEK / GoTo</div></div>
+        <ul class="cc-items">
+          <li>Listed exchange<span class="val">IDX: GOTO</span></li>
+          <li>ESG reporting<span class="val">GoTo ESG Framework</span></li>
+          <li>Net-zero target<span class="val">2030 interim</span></li>
+          <li>EV initiative<span class="val">GoTo–SEVA</span></li>
+          <li>Regulatory exposure<span class="val">National champion</span></li>
+          <li>SBTi commitment<span class="val">Announced</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header sh-green">ESG materiality — relative urgency for Jakarta operations</div>
+    <div class="bar-chart">
+      <div class="bar-row"><div class="bar-label">Driver welfare</div><div class="bar-track"><div class="bar-fill" style="width:95%;background:var(--g)"></div></div><div class="bar-pct">95%</div></div>
+      <div class="bar-row"><div class="bar-label">Vehicle emissions</div><div class="bar-track"><div class="bar-fill" style="width:88%;background:var(--g)"></div></div><div class="bar-pct">88%</div></div>
+      <div class="bar-row"><div class="bar-label">Road safety</div><div class="bar-track"><div class="bar-fill" style="width:85%;background:var(--t)"></div></div><div class="bar-pct">85%</div></div>
+      <div class="bar-row"><div class="bar-label">Fleet electrification</div><div class="bar-track"><div class="bar-fill" style="width:78%;background:var(--t)"></div></div><div class="bar-pct">78%</div></div>
+      <div class="bar-row"><div class="bar-label">Data privacy</div><div class="bar-track"><div class="bar-fill" style="width:72%;background:var(--gold)"></div></div><div class="bar-pct">72%</div></div>
+      <div class="bar-row"><div class="bar-label">Carbon reporting</div><div class="bar-track"><div class="bar-fill" style="width:65%;background:var(--gold)"></div></div><div class="bar-pct">65%</div></div>
+      <div class="bar-row"><div class="bar-label">Digital inclusion</div><div class="bar-track"><div class="bar-fill" style="width:55%;background:#94A3B8"></div></div><div class="bar-pct">55%</div></div>
+      <div class="bar-row"><div class="bar-label">Congestion impact</div><div class="bar-track"><div class="bar-fill" style="width:50%;background:#94A3B8"></div></div><div class="bar-pct">50%</div></div>
+    </div>
+    <div class="note">Urgency scores reflect composite regulatory risk, stakeholder pressure, and financial materiality for Jakarta operations as of 2025.</div>
+  </div>
+
+  <div class="section">
+    <div class="section-header sh-teal">Strategic recommendations — click a tab to explore</div>
+    <div class="strategy-tabs">
+      <button class="stab active" onclick="showTab('env',this)">Environmental</button>
+      <button class="stab" onclick="showTab('soc',this)">Social</button>
+      <button class="stab" onclick="showTab('gov',this)">Governance</button>
+    </div>
+    <div id="env" class="strategy-content active">
+      <div class="strategy-items">
+        <div class="strategy-item" onclick="sendPrompt('What is the best fleet electrification strategy for GRAB and GOJEK in Jakarta?')"><div class="si-icon">⚡</div><div class="si-body"><div class="si-title">Accelerate fleet electrification</div><div class="si-desc">30% EV Jakarta fleet by 2028 — driver subsidy, battery leasing, PLN charging hub co-investment ↗</div></div></div>
+        <div class="strategy-item" onclick="sendPrompt('How should GRAB and GOJEK report on carbon emissions and climate risk?')"><div class="si-icon">🌿</div><div class="si-body"><div class="si-title">TCFD & Scope 3 carbon disclosure</div><div class="si-desc">Include Scope 3 (driver fleet) emissions; SBTi validation; TCFD-aligned annual disclosure ↗</div></div></div>
+        <div class="strategy-item" onclick="sendPrompt('How can GRAB and GOJEK integrate with Jakarta MRT and Transjakarta?')"><div class="si-icon">🚌</div><div class="si-body"><div class="si-title">Multi-modal integration</div><div class="si-desc">Interoperable ticketing with MRT Jakarta & TransJakarta; Park & Ride EV pods; green loyalty rewards ↗</div></div></div>
+      </div>
+    </div>
+    <div id="soc" class="strategy-content">
+      <div class="strategy-items">
+        <div class="strategy-item" onclick="sendPrompt('What should GRAB and GOJEK do to improve driver welfare in Indonesia?')"><div class="si-icon">💰</div><div class="si-body"><div class="si-title">Income floor & BPJS enrollment</div><div class="si-desc">Guaranteed minimum hourly income; proactive BPJS social security enrollment for active mitra ↗</div></div></div>
+        <div class="strategy-item" onclick="sendPrompt('How can ride-hailing platforms improve road safety for drivers in Jakarta?')"><div class="si-icon">🛡</div><div class="si-body"><div class="si-title">Road safety excellence program</div><div class="si-desc">Biometric fatigue monitoring; safety KPI dashboard; Korlantas partnership; no-fault trip insurance ↗</div></div></div>
+        <div class="strategy-item" onclick="sendPrompt('How can GRAB and GOJEK promote algorithmic transparency for drivers?')"><div class="si-icon">📊</div><div class="si-body"><div class="si-title">Algorithm transparency & grievance board</div><div class="si-desc">Published bonus structures; independent Mitra Grievance Board with 7-day response SLA ↗</div></div></div>
+      </div>
+    </div>
+    <div id="gov" class="strategy-content">
+      <div class="strategy-items">
+        <div class="strategy-item" onclick="sendPrompt('What ESG reporting standards should GRAB and GOJEK adopt?')"><div class="si-icon">📋</div><div class="si-body"><div class="si-title">GRI + TCFD aligned reporting</div><div class="si-desc">Board-level Sustainability Committee; GRI Core Standards; third-party KPI verification ↗</div></div></div>
+        <div class="strategy-item" onclick="sendPrompt('What data governance steps should GRAB and GOJEK take for Indonesian law compliance?')"><div class="si-icon">🔒</div><div class="si-body"><div class="si-title">UU PDP 2022 data compliance</div><div class="si-desc">Dedicated DPO officer; annual security audits; Kominfo registration; driver data consent framework ↗</div></div></div>
+        <div class="strategy-item" onclick="sendPrompt('How can GRAB and GOJEK build better relationships with the Indonesian government on transport policy?')"><div class="si-icon">🏛</div><div class="si-body"><div class="si-title">Government co-creation</div><div class="si-desc">Formal working group with Kemenhub & DKI; anonymized mobility data sharing; gig worker law input ↗</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header sh-gold">Implementation timeline</div>
+    <div class="timeline">
+      <div class="tl-col"><div class="tl-dot" style="background:var(--g);border-color:var(--color-background-primary)"></div><div class="tl-year" style="color:var(--g)">Q2–Q4 2025</div><div class="tl-items"><div class="tl-item">DPO appointment</div><div class="tl-item">BPJS pilot launch</div><div class="tl-item">Grievance Board</div><div class="tl-item">GRI report begin</div></div></div>
+      <div class="tl-col"><div class="tl-dot" style="background:var(--t);border-color:var(--color-background-primary)"></div><div class="tl-year" style="color:var(--t)">2026</div><div class="tl-items"><div class="tl-item">500 EV fleet units</div><div class="tl-item">GRI report publish</div><div class="tl-item">TCFD disclosure</div><div class="tl-item">Safety dashboard</div></div></div>
+      <div class="tl-col"><div class="tl-dot" style="background:var(--gold);border-color:var(--color-background-primary)"></div><div class="tl-year" style="color:var(--gold)">2027</div><div class="tl-items"><div class="tl-item">Income guarantee</div><div class="tl-item">SBTi validation</div><div class="tl-item">Mitra score >70%</div><div class="tl-item">Safety –20%</div></div></div>
+      <div class="tl-col"><div class="tl-dot" style="background:var(--color-text-secondary);border-color:var(--color-background-primary)"></div><div class="tl-year">2028</div><div class="tl-items"><div class="tl-item">30% EV Jakarta</div><div class="tl-item">MRT integration</div><div class="tl-item">Full BPJS cover</div><div class="tl-item">Carbon audit</div></div></div>
+    </div>
+  </div>
+
+  <div style="font-size:11px;color:var(--color-text-secondary);padding:0.75rem;border-top:0.5px solid var(--color-border-tertiary);text-align:center">Prepared by: Urban Sustainability & Public Transportation Expert · Jakarta, Indonesia · March 2025</div>
+</div>
+
+<script>
+function showTab(id, btn) {
+  document.querySelectorAll('.strategy-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.stab').forEach(el => el.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
